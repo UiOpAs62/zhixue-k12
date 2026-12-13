@@ -1,0 +1,21 @@
+var SUB=[["chinese","语文","📖"],["math","数学","🧮"],["english","英语","🔤"],["physics","物理","🧪"],["chemistry","化学","⚗️"],["biology","生物","🧬"],["history","历史","🏛️"],["geography","地理","🌏"],["politics","政治","⚖️"]];
+var SS={primary:["chinese","math","english"],junior:["chinese","math","english","physics","chemistry","biology","history","geography","politics"],senior:["chinese","math","english","physics","chemistry","biology","history","geography","politics"]};
+var SMN={primary:"小学",junior:"初中",senior:"高中"};
+var XY="https://pan.baidu.com/s/1D5lgeyxuQ_pEkn8LU4XxYQ?pwd=rvjw";
+var PORT="https://basic.smartedu.cn/",BOOK="https://basic.smartedu.cn/tchMaterial";
+function c(t,u,n,k){return{t:t,u:u,n:n||"",k:k||""}}
+var LIB={
+primary:{
+ chinese:[c("学而思·小学语文 阅读+作文",XY,"阅读与写作专项"),c("学而思·畅享语文 1—6 年级",XY,"六个年级同步"),c("学而思·尔雅语文 1—5 年级",XY,"大语文素养")],
+ math:[c("小学数学·人教版 1—6 年级",XY,"教材同步精讲"),c("小学数学·北师大版 2—6 年级",XY,"教材同步精讲"),c("小学数学·苏教版 1—6 年级",XY,"教材同步精讲"),c("小学奥数 1—6 年级",XY,"思维拓展"),c("学而思·七大能力",XY,"低年级能力训练")],
+ english:[c("小学英语 1—6 年级",XY,"词汇·语法·听说")]},
+junior:{
+ math:[c("初一上数学满分冲刺（人教版）",XY,"初中高中数学视频"),c("初二上数学预习领先（人教版）",XY,"初中高中数学视频"),c("中考数学一、二轮复习联报",XY,"初中高中数学视频"),c("中考数学 108—120 冲刺",XY,"代数/几何/代几综合"),c("几何辅助线秘籍",XY,"视频+讲义"),c("初中数学竞赛课程",XY,"学而思竞赛")],
+ chemistry:[c("北京四中·初三化学同步班","https://pan.baidu.com/s/1o7t9niq","北京四中名师·按章"),c("北京四中·初三化学中考复习班","https://pan.baidu.com/s/1kUpB66r","北京四中·总复习"),c("初三化学暑假预习班","https://pan.baidu.com/s/1c1m1ZUC","15 讲·上册"),c("初三化学寒假预习班","https://pan.baidu.com/s/1dDWQUtV","12 讲·下册"),c("初三化学同步强化班","https://pan.baidu.com/s/1mhywZnM","17 讲"),c("初三化学中考复习班","https://pan.baidu.com/s/1hqNXvpU","一轮 22 讲")],
+ chinese:[c("初中语文·古诗文与阅读",PORT,"国家中小学智慧教育平台")],english:[c("初中英语·同步与听说",PORT,"智慧教育平台")],physics:[c("初中物理·同步精讲",PORT,"智慧教育平台")],biology:[c("初中生物·同步精讲",PORT,"智慧教育平台")],history:[c("初中历史·同步精讲",PORT,"智慧教育平台")],geography:[c("初中地理·同步精讲",PORT,"智慧教育平台")],politics:[c("初中道德与法治·同步精讲",PORT,"智慧教育平台")]},
+senior:{
+ chemistry:[c("高中化学·必修一预习班","https://pan.baidu.com/s/1pK0YJPL","15 讲"),c("高中化学·必修一预习班（赵文乐）","https://pan.baidu.com/s/1i3SFf6X","15 讲"),c("高中化学·必修一同步班（郑瑞）","https://pan.baidu.com/s/1Qw1xkvCZIRBleiXTmXyLGQ","30 讲·含讲义"),c("高中化学·必修一同步班（姜老师）","https://pan.baidu.com/s/1kUaI1FL","15 讲"),c("高中化学·必修一强化班","https://pan.baidu.com/s/1eRlcg2A","常考题型"),c("高中化学·必修一复习班","https://pan.baidu.com/s/1dEcW9qx","15 讲"),c("高中化学·黄冈必修一课堂实录","https://pan.baidu.com/s/1IdZ6A","40+ 节"),c("高中化学·必修二同步强化班","https://pan.baidu.com/s/1kTNlsRt","15 讲"),c("高中化学·必修二假期辅导","https://pan.baidu.com/s/1BHyG4-TdvsxboPoHNlgS4w","15 讲"),c("高中化学·黄冈必修二课堂实录","https://pan.baidu.com/s/1sk4r9et","按章节"),c("高中化学·选修四同步班（郑瑞）","https://pan.baidu.com/s/1YsZAA","反应原理"),c("高中化学·选修四强化班","https://pan.baidu.com/s/1gdWMTGJ","45 讲"),c("高中化学·选修四复习班","https://pan.baidu.com/s/1kUikbmJ","15 讲"),c("高中化学·黄冈选修四课堂实录","https://pan.baidu.com/s/1PbUvluyv52xqX4xmYwKaRQ","按章节"),c("高中化学·选修五预习班","https://pan.baidu.com/s/1geu34hd","有机化学"),c("高中化学·选修五强化班","https://pan.baidu.com/s/1nu5gBBr","16 讲"),c("高中化学·选修五复习班","https://pan.baidu.com/s/1o6TQPdg","15 讲"),c("高中化学·黄冈选修五课堂实录","https://pan.baidu.com/s/1eRtiIMu","按章节"),c("高中化学·选修三同步班","https://pan.baidu.com/s/1dEeY42d","物质结构"),c("高中化学·选修三复习班","https://pan.baidu.com/s/1hqRvl0S","7 讲"),c("高中化学·黄冈选修三课堂实录","https://pan.baidu.com/s/1mhkOWPi","按章节"),c("高中化学·高考总复习","https://pan.baidu.com/s/1603Z-0qxgcwp2AYdPyLygQ","一轮体系"),c("高中化学·60 分钟搞定系列","https://pan.baidu.com/s/1c1o3eQ8","电化学/平衡/实验"),c("高中化学·通用模型解题法","https://pan.baidu.com/s/1dEgZ3jj","模型+卡片"),c("高中化学·乐乐课堂选修五微课","https://pan.baidu.com/s/1rcY895QxKkCAAARpcPkrVQ","11 节短视频")],
+ math:[c("北京四中·高一（上）期中数学真题","https://pan.baidu.com/s/1qgA7WAN2D1lUUfEAIPco3g?pwd=4ndt","提取码 4ndt","exam"),c("高中数学·同步精讲",PORT,"智慧教育平台"),c("高中数学·电子教材（人教A版）",BOOK,"官方电子课本")],
+ chinese:[c("高中语文·古诗文与整本书阅读",PORT,"智慧教育平台"),c("高中语文·电子教材",BOOK,"官方电子课本")],
+ english:[c("高中英语·同步与语法写作",PORT,"智慧教育平台"),c("高中英语·电子教材",BOOK,"官方电子课本")],
+ physics:[c("高中物理·同步精讲",PORT,"智慧教育平台")],biology:[c("高中生物·同步精讲",PORT,"智慧教育平台")],history:[c("高中历史·同步精讲",PORT,"智慧教育平台")],geography:[c("高中地理·同步精讲",PORT,"智慧教育平台")],politics:[c("高中政治·同步精讲",PORT,"智慧教育平台")]}};
