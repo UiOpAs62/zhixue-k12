@@ -1,0 +1,10 @@
+智学 K12 网页版 v4（站内版）
+
+地址（浏览器 / 手机 / 微信均可打开）：
+https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@latest/app.xhtml
+
+镜像（国内更快）：
+https://jsd.onmicrosoft.cn/gh/UiOpAs62/zhixue-k12@latest/app.xhtml
+
+内容：小学/初中/高中 9 学科，站内讲义 45 讲、3 万余道带 AI 解析的选择题、1000 套站内试卷（每套 10 题）、错题本。
+所有内容在页面内完成，不跳转任何外部网站。
