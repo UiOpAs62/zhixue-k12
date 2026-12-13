@@ -181,7 +181,6 @@ const PORTAL = {
 
 /* ---------- 真实课程资源 ---------- */
 const XY = 'https://pan.baidu.com/s/1D5lgeyxuQ_pEkn8LU4XxYQ?pwd=rvjw';
-const XY_NOTE = '网盘提取码 rvjw · 打开后进入对应文件夹';
 function c(t,u,note,kind){return {t:t,u:u,note:note||'',kind:kind||'video'}}
 
 const LIB = {
@@ -324,7 +323,7 @@ const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 function subjectName(id){const f=SUBJECTS.find(x=>x.id===id);return f?f.n:id}
 function subjectIcon(id){const f=SUBJECTS.find(x=>x.id===id);return f?f.i:'📘'}
-function coursesOf(stage,sub){(LIB[stage]&&LIB[stage][sub])||[]}
+function coursesOf(stage,sub){const s=LIB[stage];const a=s&&s[sub];return (a&&a.length)?a:[]}
 function totalCourses(){let n=0;Object.keys(LIB).forEach(s=>Object.keys(LIB[s]).forEach(k=>n+=LIB[s][k].length));return n}
 
 function renderSubjects(){
@@ -410,7 +409,7 @@ function renderWrong(){
 }
 
 function updateStats(){
-  $('#qnum').textContent=state.done||0;
+  $('#qnum').textContent=QUESTION_BANK.length;
   $('#acc').textContent=state.done?Math.round(state.right/state.done*100)+'%':'—';
   $('#cnum').textContent=totalCourses();
 }
