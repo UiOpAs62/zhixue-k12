@@ -1,14 +1,14 @@
 reg('senior','english',function(){var L=[];
+var W=[["获得","gain"],["减少","reduce"],["环境","environment"],["发展","develop"],["重要的","important"],["困难的","difficult"],["建议","suggest"],["成功","succeed"],["保护","protect"],["影响","affect"],["机会","opportunity"],["经验","experience"],["知识","knowledge"],["文化","culture"],["科学","science"],["技术","technology"],["健康","health"],["习惯","habit"],["选择","choose"],["改变","change"],["解释","explain"],["表达","express"],["邀请","invite"],["准备","prepare"],["完成","complete"],["记忆","memorize"],["解决","solve"],["比较","compare"],["讨论","discuss"],["决定","decide"],["提高","improve"],["认为","believe"],["旅行","travel"],["想象","imagine"],["发生","happen"],["拒绝","refuse"],["承认","admit"],["允许","allow"],["提供","provide"],["收到","receive"],["描述","describe"],["观察","observe"],["支持","support"],["建立","establish"],["避免","avoid"],["要求","require"],["证明","prove"],["猜测","guess"],["发明","invent"],["生产","produce"],["翻译","translate"],["庆祝","celebrate"],["交流","communicate"],["联系","connect"]];
+for(var i=0;i<W.length;i++){(function(i){var w=W[i],o=[];W.forEach(function(x,j){if(j!==i&&o.length<3)o.push(x[1])});
+ L.push(mk("“"+w[0]+"”对应的英语单词是：",w[1],o,"“"+w[0]+"” = "+w[1]+"，注意词性与拼写。"));})(i);}
+return L});
+reg('senior','english',function(){var L=[];
 var S=[["He","he"],["She","she"],["Tom","tom"],["Lucy","lucy"],["My brother","brother"],["The student","student"],["Mr. Li","li"],["Anna","anna"]];
 var V=[["go","goes","went","is going","to school"],["like","likes","liked","is liking","music"],["play","plays","played","is playing","football"],["learn","learns","learned","is learning","Chinese"],["watch","watches","watched","is watching","TV"],["study","studies","studied","is studying","hard"],["have","has","had","is having","lunch"],["do","does","did","is doing","homework"],["teach","teaches","taught","is teaching","English"],["help","helps","helped","is helping","others"]];
 var T=[["every day","一般现在时",1],["yesterday","一般过去时",2],["now","现在进行时",3],["last week","一般过去时",2],["usually","一般现在时",1],["at the moment","现在进行时",3]];
 for(var i=0;i<S.length;i++)for(var j=0;j<V.length;j++)for(var k=0;k<T.length;k++){
  L.push(mk(S[i][0]+" ______ "+V[j][4]+" "+T[k][0]+".",V[j][T[k][2]],[V[j][0],V[j][1],V[j][2]],T[k][0]+" 表示"+T[k][1]+"，主语第三人称单数，动词用 "+V[j][T[k][2]]+"。"));}
-return L});
-reg('senior','english',function(){var L=[];
-var W=[["获得","gain"],["减少","reduce"],["环境","environment"],["发展","develop"],["重要的","important"],["困难的","difficult"],["建议","suggest"],["成功","succeed"],["保护","protect"],["影响","affect"],["机会","opportunity"],["经验","experience"],["知识","knowledge"],["文化","culture"],["科学","science"],["技术","technology"],["健康","health"],["习惯","habit"],["选择","choose"],["改变","change"],["解释","explain"],["表达","express"],["邀请","invite"],["准备","prepare"],["完成","complete"],["记忆","memorize"],["解决","solve"],["比较","compare"],["讨论","discuss"],["决定","decide"],["提高","improve"],["认为","believe"],["旅行","travel"],["想象","imagine"],["发生","happen"],["拒绝","refuse"],["承认","admit"],["允许","allow"],["提供","provide"],["收到","receive"],["描述","describe"],["观察","observe"],["支持","support"],["建立","establish"],["避免","avoid"],["要求","require"],["证明","prove"],["猜测","guess"],["发明","invent"],["生产","produce"],["翻译","translate"],["庆祝","celebrate"],["联系","connect"]];
-for(var i=0;i<W.length;i++){(function(i){var w=W[i],o=[];W.forEach(function(x,j){if(j!==i&&o.length<3)o.push(x[1])});
- L.push(mk("“"+w[0]+"”对应的英语单词是：",w[1],o,"“"+w[0]+"” = "+w[1]+"，注意词性与拼写。"));})(i);}
 return L});
 reg('senior','english',function(){var L=[];
 var ADJ=[["big","bigger","biggest"],["happy","happier","happiest"],["easy","easier","easiest"],["good","better","best"],["bad","worse","worst"],["many","more","most"],["hot","hotter","hottest"],["careful","more careful","most careful"],["famous","more famous","most famous"],["thin","thinner","thinnest"]];
