@@ -21,7 +21,7 @@ h1{margin:0;font-size:20px}
 h2{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
 h2:before{content:"";width:4px;height:15px;background:#a8201d;border-radius:2px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.sc{background:#fff;border:1px solid #e6ecf5;border-radius:14px;padding:11px;transition:.26s}
+.sc{background:#fff;border:1px solid #e6ecf5;border-radius:14px;padding:11px}
 .sc:active{transform:translateY(-2px)}
 .sc .n{font-weight:600;font-size:14px;margin-top:3px}
 .sc .c{font-size:12px;color:#6b7890}
@@ -33,7 +33,7 @@ h2:before{content:"";width:4px;height:15px;background:#a8201d;border-radius:2px}
 .go.g{background:#eef3fb;color:#14457a}.go.r{background:#a8201d}
 .q{background:#fff;border:1px solid #e6ecf5;border-radius:16px;padding:13px;margin-bottom:11px}
 .q .s{font-size:15px;font-weight:600;margin-bottom:9px}
-.op{border:1px solid #e6ecf5;border-radius:11px;padding:9px 11px;margin-bottom:7px;font-size:14px;display:flex;gap:8px;transition:.26s}
+.op{border:1px solid #e6ecf5;border-radius:11px;padding:9px 11px;margin-bottom:7px;font-size:14px;display:flex;gap:8px}
 .op .k{color:#6b7890;font-weight:600}
 .op.ok{border-color:#0f9d6e;background:#eefaf4}
 .op.no{border-color:#a8201d;background:#fdf0ef}
@@ -78,235 +78,11 @@ footer{text-align:center;font-size:11px;color:#98a3b8;padding:18px 0 8px}
   <div data-go="1" class="on"><i>📚</i>目录</div><div data-go="2"><i>✍️</i>练习</div><div data-go="3"><i>📄</i>真题</div><div data-go="4"><i>🗂️</i>错题</div>
 </div>
 <footer>课程与真题来自公开网盘分享及国家/教育在线公开平台；题目与讲解由内置教研引擎生成</footer>
-<script>
-var SUB=[["chinese","语文","📖"],["math","数学","🧮"],["english","英语","🔤"],["physics","物理","🧪"],["chemistry","化学","⚗️"],["biology","生物","🧬"],["history","历史","🏛️"],["geography","地理","🌏"],["politics","政治","⚖️"]];
-var SS={primary:["chinese","math","english"],junior:["chinese","math","english","physics","chemistry","biology","history","geography","politics"],senior:["chinese","math","english","physics","chemistry","biology","history","geography","politics"]};
-var SMN={primary:"小学",junior:"初中",senior:"高中"};
-var XY="https://pan.baidu.com/s/1D5lgeyxuQ_pEkn8LU4XxYQ?pwd=rvjw";
-var PORT="https://basic.smartedu.cn/",BOOK="https://basic.smartedu.cn/tchMaterial";
-function c(t,u,n,k){return{t:t,u:u,n:n||"",k:k||""}}
-var LIB={
-primary:{
- chinese:[c("学而思·小学语文 阅读+作文",XY,"阅读与写作专项"),c("学而思·畅享语文 1—6 年级",XY,"六个年级同步"),c("学而思·尔雅语文 1—5 年级",XY,"大语文素养")],
- math:[c("小学数学·人教版 1—6 年级",XY,"教材同步精讲"),c("小学数学·北师大版 2—6 年级",XY,"教材同步精讲"),c("小学数学·苏教版 1—6 年级",XY,"教材同步精讲"),c("小学奥数 1—6 年级",XY,"思维拓展"),c("学而思·七大能力",XY,"低年级能力训练")],
- english:[c("小学英语 1—6 年级",XY,"词汇·语法·听说")]},
-junior:{
- math:[c("初一上数学满分冲刺（人教版）",XY,"初中高中数学视频"),c("初二上数学预习领先（人教版）",XY,"初中高中数学视频"),c("中考数学一、二轮复习联报",XY,"初中高中数学视频"),c("中考数学 108—120 冲刺",XY,"代数/几何/代几综合"),c("几何辅助线秘籍",XY,"视频+讲义"),c("初中数学竞赛课程",XY,"学而思竞赛")],
- chemistry:[c("北京四中·初三化学同步班","https://pan.baidu.com/s/1o7t9niq","北京四中名师·按章"),c("北京四中·初三化学中考复习班","https://pan.baidu.com/s/1kUpB66r","北京四中·总复习"),c("初三化学暑假预习班","https://pan.baidu.com/s/1c1m1ZUC","15 讲·上册"),c("初三化学寒假预习班","https://pan.baidu.com/s/1dDWQUtV","12 讲·下册"),c("初三化学同步强化班","https://pan.baidu.com/s/1mhywZnM","17 讲"),c("初三化学中考复习班","https://pan.baidu.com/s/1hqNXvpU","一轮 22 讲")],
- chinese:[c("初中语文·古诗文与阅读",PORT,"国家中小学智慧教育平台")],english:[c("初中英语·同步与听说",PORT,"智慧教育平台")],physics:[c("初中物理·同步精讲",PORT,"智慧教育平台")],biology:[c("初中生物·同步精讲",PORT,"智慧教育平台")],history:[c("初中历史·同步精讲",PORT,"智慧教育平台")],geography:[c("初中地理·同步精讲",PORT,"智慧教育平台")],politics:[c("初中道德与法治·同步精讲",PORT,"智慧教育平台")]},
-senior:{
- chemistry:[c("高中化学·必修一预习班","https://pan.baidu.com/s/1pK0YJPL","15 讲"),c("高中化学·必修一预习班（赵文乐）","https://pan.baidu.com/s/1i3SFf6X","15 讲"),c("高中化学·必修一同步班（郑瑞）","https://pan.baidu.com/s/1Qw1xkvCZIRBleiXTmXyLGQ","30 讲·含讲义"),c("高中化学·必修一同步班（姜老师）","https://pan.baidu.com/s/1kUaI1FL","15 讲"),c("高中化学·必修一强化班","https://pan.baidu.com/s/1eRlcg2A","常考题型"),c("高中化学·必修一复习班","https://pan.baidu.com/s/1dEcW9qx","15 讲"),c("高中化学·黄冈必修一课堂实录","https://pan.baidu.com/s/1IdZ6A","40+ 节"),c("高中化学·必修二同步强化班","https://pan.baidu.com/s/1kTNlsRt","15 讲"),c("高中化学·必修二假期辅导","https://pan.baidu.com/s/1BHyG4-TdvsxboPoHNlgS4w","15 讲"),c("高中化学·黄冈必修二课堂实录","https://pan.baidu.com/s/1sk4r9et","按章节"),c("高中化学·选修四同步班（郑瑞）","https://pan.baidu.com/s/1YsZAA","反应原理"),c("高中化学·选修四强化班","https://pan.baidu.com/s/1gdWMTGJ","45 讲"),c("高中化学·选修四复习班","https://pan.baidu.com/s/1kUikbmJ","15 讲"),c("高中化学·黄冈选修四课堂实录","https://pan.baidu.com/s/1PbUvluyv52xqX4xmYwKaRQ","按章节"),c("高中化学·选修五预习班","https://pan.baidu.com/s/1geu34hd","有机化学"),c("高中化学·选修五强化班","https://pan.baidu.com/s/1nu5gBBr","16 讲"),c("高中化学·选修五复习班","https://pan.baidu.com/s/1o6TQPdg","15 讲"),c("高中化学·黄冈选修五课堂实录","https://pan.baidu.com/s/1eRtiIMu","按章节"),c("高中化学·选修三同步班","https://pan.baidu.com/s/1dEeY42d","物质结构"),c("高中化学·选修三复习班","https://pan.baidu.com/s/1hqRvl0S","7 讲"),c("高中化学·黄冈选修三课堂实录","https://pan.baidu.com/s/1mhkOWPi","按章节"),c("高中化学·高考总复习","https://pan.baidu.com/s/1603Z-0qxgcwp2AYdPyLygQ","一轮体系"),c("高中化学·60 分钟搞定系列","https://pan.baidu.com/s/1c1o3eQ8","电化学/平衡/实验"),c("高中化学·通用模型解题法","https://pan.baidu.com/s/1dEgZ3jj","模型+卡片"),c("高中化学·乐乐课堂选修五微课","https://pan.baidu.com/s/1rcY895QxKkCAAARpcPkrVQ","11 节短视频")],
- math:[c("北京四中·高一（上）期中数学真题","https://pan.baidu.com/s/1qgA7WAN2D1lUUfEAIPco3g?pwd=4ndt","提取码 4ndt","exam"),c("高中数学·同步精讲",PORT,"智慧教育平台"),c("高中数学·电子教材（人教A版）",BOOK,"官方电子课本")],
- chinese:[c("高中语文·古诗文与整本书阅读",PORT,"智慧教育平台"),c("高中语文·电子教材",BOOK,"官方电子课本")],
- english:[c("高中英语·同步与语法写作",PORT,"智慧教育平台"),c("高中英语·电子教材",BOOK,"官方电子课本")],
- physics:[c("高中物理·同步精讲",PORT,"智慧教育平台")],biology:[c("高中生物·同步精讲",PORT,"智慧教育平台")],history:[c("高中历史·同步精讲",PORT,"智慧教育平台")],geography:[c("高中地理·同步精讲",PORT,"智慧教育平台")],politics:[c("高中政治·同步精讲",PORT,"智慧教育平台")]}};
-
-var QB=[],ri=function(n){return Math.floor(Math.random()*(n+1))};
-function P(s,sub,q,a,w,e){
-  var o=[String(a)],i;for(i=0;i<w.length&&o.length<4;i++){var x=String(w[i]);if(o.indexOf(x)<0)o.push(x)}
-  var p=0;while(o.length<4&&p<40){var nu=parseFloat(String(a)),cd;
-    if(!isNaN(nu)){var un=String(a).replace(/^-?[\\d.]+/,"");cd=String(nu+(p+1)*3)+un}else cd=String(a)+"（"+p+"）";
-    if(o.indexOf(cd)<0)o.push(cd);p++}
-  var r=ri(3),arr=o.slice(r).concat(o.slice(0,r));
-  QB.push({s:s,sub:sub,q:q,o:arr,a:arr.indexOf(String(a)),e:e});
-}
-/* 小学数学 */
-var i,a,b,ans;
-for(i=0;i<40;i++){a=20+ri(70);b=10+ri(60);ans=a+b;P("primary","math","计算："+a+" + "+b+" = ?",ans,[ans+1,ans-10,ans+10],a+" + "+b+" = "+ans+"。\n考点：两位数加法，个位满十向十位进 1。\n易错：忘记进位会少 10。")}
-for(i=0;i<40;i++){a=60+ri(60);b=10+ri(45);ans=a-b;P("primary","math","计算："+a+" - "+b+" = ?",ans,[ans+1,ans+10,ans-10],a+" - "+b+" = "+ans+"。\n考点：两位数减法，个位不够减向十位借 1 当 10。\n易错：忘记退位会多 10。")}
-for(i=0;i<35;i++){a=2+ri(8);b=11+ri(88);ans=a*b;P("primary","math","计算："+a+" × "+b+" = ?",ans,[ans+a,ans-b,ans+10],a+" × "+b+" = "+ans+"。\n方法：把 "+b+" 拆成 "+(Math.floor(b/10)*10)+" + "+(b%10)+"，分别乘 "+a+" 再相加。\n考点：两位数乘一位数。")}
-for(i=0;i<35;i++){b=2+ri(8);var qn=2+ri(20);a=b*qn;P("primary","math","计算："+a+" ÷ "+b+" = ?",qn,[qn+1,qn-1,qn*2],a+" ÷ "+b+" = "+qn+"，因为 "+b+" × "+qn+" = "+a+"。\n考点：除法是乘法的逆运算。\n易错：被除数与除数位置弄反。")}
-for(i=0;i<30;i++){var pz=3+ri(15),n1=2+ri(10);ans=pz*n1;P("primary","math","一本笔记本 "+pz+" 元，买 "+n1+" 本一共要多少钱？",ans+" 元",[(ans+pz)+" 元",(ans-pz)+" 元",(pz+n1)+" 元"],"单价 × 数量 = 总价："+pz+" × "+n1+" = "+ans+"（元）。\n考点：单价、数量、总价的关系。\n易错：把乘法写成加法。")}
-for(i=0;i<30;i++){var k2=2+ri(9),n2=2+ri(8),tot=k2*n2;P("primary","math",tot+" 颗糖平均分给 "+n2+" 个同学，每人分到几颗？",k2+" 颗",[(k2+1)+" 颗",(k2-1)+" 颗",(tot+n2)+" 颗"],"总数量 ÷ 总份数 = 每份："+tot+" ÷ "+n2+" = "+k2+"（颗）。\n考点：平均分。\n易错：平均分必须用除法。")}
-for(i=0;i<30;i++){var L=4+ri(12),W=2+ri(9);ans=2*(L+W);P("primary","math","长方形长 "+L+" 厘米、宽 "+W+" 厘米，周长是多少？",ans+" 厘米",[(L*W)+" 厘米",(ans+2)+" 厘米",(L+W)+" 厘米"],"周长 =（长 + 宽）× 2 =（"+L+" + "+W+"）× 2 = "+ans+"（厘米）。\n考点：长方形周长。\n易错："+(L*W)+" 是面积，不是周长。")}
-for(i=0;i<30;i++){var L2=4+ri(12),W2=2+ri(9);ans=L2*W2;P("primary","math","长方形长 "+L2+" 厘米、宽 "+W2+" 厘米，面积是多少？",ans+" 平方厘米",[(2*(L2+W2))+" 平方厘米",(ans+L2)+" 平方厘米",(L2+W2)+" 平方厘米"],"面积 = 长 × 宽 = "+L2+" × "+W2+" = "+ans+"（平方厘米）。\n考点：长方形面积。\n易错："+(2*(L2+W2))+" 是周长，单位是厘米。")}
-for(i=0;i<30;i++){var t1=1+ri(8);ans=t1*100;P("primary","math",t1+" 米 = 多少厘米？",ans+" 厘米",[(t1*10)+" 厘米",(t1*1000)+" 厘米",(t1*60)+" 厘米"],"1 米 = 100 厘米，所以 "+t1+" 米 = "+t1+" × 100 = "+ans+" 厘米。\n考点：长度单位换算。\n易错：误记 1 米 = 10 厘米。")}
-for(i=0;i<30;i++){var t2=2+ri(20),pc=10*(1+ri(8));ans=t2*pc/100;P("primary","math",t2+" 的 "+pc+"% 是多少？",ans,[t2+pc,ans+1,ans*10],pc+"% = "+(pc/100)+"，所以 "+t2+" × "+(pc/100)+" = "+ans+"。\n考点：百分数求部分量。\n易错：把百分数当加数，得 "+(t2+pc)+"。")}
-/* 小学英语 */
-var ES=[["He","第三人称单数"],["She","第三人称单数"],["It","第三人称单数"],["They","复数"],["We","复数"],["I","第一人称"]];
-var EV=[["like","likes"],["play","plays"],["go","goes"],["watch","watches"],["read","reads"],["study","studies"]];
-var EO=["English","basketball","to school","TV","books","Chinese","football","the piano"],ET=["every day","after school","on Sundays"];
-for(i=0;i<60;i++){var s1=ES[i%6],v1=EV[Math.floor(i/6)%6],o1=EO[(i*3)%8],tm=ET[i%3];
- var th=(s1[0]==="He"||s1[0]==="She"||s1[0]==="It"),an=th?v1[1]:v1[0];
- P("primary","english",s1[0]+" ______ "+o1+" "+tm+".",an,[th?v1[0]:v1[1],v1[0]+"ing",v1[0]+"ed"],
-  "主语 "+s1[0]+" 是"+s1[1]+"。\n"+tm+" 表示一般现在时："+(th?"第三人称单数动词加 -s/-es（"+v1[1]+"）":"非第三人称单数用动词原形（"+v1[0]+"）")+"。\n考点：一般现在时主谓一致。")}
-/* 小学语文名句 */
-var PO=[["白日依山尽","黄河入海流",["长江东逝水","大漠孤烟直","春风吹又生"],"王之涣《登鹳雀楼》"],
-["床前明月光","疑是地上霜",["低头思故乡","举头望明月","夜来风雨声"],"李白《静夜思》"],
-["春眠不觉晓","处处闻啼鸟",["花落知多少","夜来风雨声","举头望明月"],"孟浩然《春晓》"],
-["锄禾日当午","汗滴禾下土",["谁知盘中餐","粒粒皆辛苦","春种一粒粟"],"李绅《悯农》"],
-["离离原上草","一岁一枯荣",["野火烧不尽","春风吹又生","远芳侵古道"],"白居易《赋得古原草送别》"],
-["两个黄鹂鸣翠柳","一行白鹭上青天",["窗含西岭千秋雪","门泊东吴万里船","飞流直下三千尺"],"杜甫《绝句》"],
-["日照香炉生紫烟","遥看瀑布挂前川",["飞流直下三千尺","疑是银河落九天","两岸青山相对出"],"李白《望庐山瀑布》"],
-["千山鸟飞绝","万径人踪灭",["孤舟蓑笠翁","独钓寒江雪","白雪却嫌春色晚"],"柳宗元《江雪》"],
-["停车坐爱枫林晚","霜叶红于二月花",["远上寒山石径斜","白云生处有人家","江枫渔火对愁眠"],"杜牧《山行》"],
-["独在异乡为异客","每逢佳节倍思亲",["遥知兄弟登高处","遍插茱萸少一人","劝君更尽一杯酒"],"王维《九月九日忆山东兄弟》"],
-["欲穷千里目","更上一层楼",["白日依山尽","黄河入海流","一览众山小"],"王之涣《登鹳雀楼》"],
-["儿童散学归来早","忙趁东风放纸鸢",["草长莺飞二月天","拂堤杨柳醉春烟","牧童遥指杏花村"],"高鼎《村居》"],
-["不知细叶谁裁出","二月春风似剪刀",["碧玉妆成一树高","万条垂下绿丝绦","春风又绿江南岸"],"贺知章《咏柳》"],
-["野火烧不尽","春风吹又生",["一岁一枯荣","离离原上草","远芳侵古道"],"白居易《赋得古原草送别》"],
-["飞流直下三千尺","疑是银河落九天",["日照香炉生紫烟","遥看瀑布挂前川","两岸青山相对出"],"李白《望庐山瀑布》"],
-["会当凌绝顶","一览众山小",["造化钟神秀","阴阳割昏晓","荡胸生层云"],"杜甫《望岳》"],
-["海上生明月","天涯共此时",["明月松间照","月落乌啼霜满天","举杯邀明月"],"张九龄《望月怀远》"],
-["小荷才露尖尖角","早有蜻蜓立上头",["接天莲叶无穷碧","映日荷花别样红","泉眼无声惜细流"],"杨万里《小池》"],
-["桃花潭水深千尺","不及汪伦送我情",["李白乘舟将欲行","忽闻岸上踏歌声","孤帆远影碧空尽"],"李白《赠汪伦》"],
-["空山不见人","但闻人语响",["返景入深林","复照青苔上","明月松间照"],"王维《鹿柴》"]];
-for(i=0;i<PO.length;i++){P("primary","chinese","名句填空：“"+PO[i][0]+"，______。”",PO[i][1],PO[i][2],"完整句："+PO[i][0]+"，"+PO[i][1]+"。\n出处："+PO[i][3]+"。\n考点：课内必背古诗文默写，注意字形。")}
-/* 初中 */
-for(i=0;i<30;i++){var aa=2+ri(8),bb=1+ri(20)+aa*3,cc2=aa*5+bb;var x=Math.round((cc2-bb)/aa*100)/100;
- P("junior","math","解方程："+aa+"x + "+bb+" = "+cc2+"，x = ?",x,[x+1,x-1,x+2],"移项："+aa+"x = "+cc2+" - "+bb+" = "+(cc2-bb)+"；两边同除以 "+aa+"，得 x = "+x+"。\n考点：一元一次方程（移项、合并、系数化 1）。\n易错：移项忘记变号。")}
-for(i=0;i<20;i++){var p1=1+ri(6),p2=2+ri(8),bs=-(p1+p2),cp=p1*p2;
- P("junior","math","方程 x² "+(bs<0?"-":"+")+" "+Math.abs(bs)+"x + "+cp+" = 0 的两个根是？","x="+p1+" 或 x="+p2,["x="+(-p1)+" 或 x="+(-p2),"x="+p1+" 或 x="+(-p2),"x="+cp+" 或 x="+p1],"因式分解：(x - "+p1+")(x - "+p2+") = 0，所以 x = "+p1+" 或 x = "+p2+"。\n考点：十字相乘解一元二次方程（两根之和 "+(p1+p2)+"，两根之积 "+cp+"）。\n易错：符号写反。")}
-for(i=0;i<20;i++){var bs2=2+ri(20),ht=2+ri(15);ans=bs2*ht/2;P("junior","math","三角形底 "+bs2+" cm、高 "+ht+" cm，面积是多少？",ans+" cm²",[(bs2*ht)+" cm²",(ans+bs2)+" cm²",(bs2+ht)+" cm²"],"面积 = 底 × 高 ÷ 2 = "+bs2+" × "+ht+" ÷ 2 = "+ans+"（cm²）。\n考点：三角形面积公式。\n易错：忘记除以 2。")}
-for(i=0;i<15;i++){var r1=2+ri(9),r2=3+ri(9),kk=2+ri(5);P("junior","math","若 a : b = "+r1+" : "+r2+"，且 a = "+(r1*kk)+"，则 b = ?",r2*kk,[r2*(kk+1),r2*(kk-1),r1*kk+r2],"前项扩大 "+kk+" 倍，后项也扩大 "+kk+" 倍："+r2+" × "+kk+" = "+(r2*kk)+"。\n考点：比例的基本性质。\n易错：只扩大一项。")}
-for(i=0;i<15;i++){var m1=1+ri(9),e1=4+ri(3),num=String(m1)+"0".repeat(e1);P("junior","math","把 "+num+" 用科学记数法表示为？",m1+"×10^"+e1,[m1+"×10^"+(e1-1),m1+"×10^"+(e1+1),(m1/10)+"×10^"+e1],num+" 共 "+(e1+1)+" 位，a 取 1≤a<10，写成 "+m1+"×10^"+e1+"。\n考点：科学记数法。\n易错：10 的指数写成位数 "+(e1+1)+"。")}
-/* 高中数学 */
-for(i=0;i<60;i++){var pp=1+ri(8),qq=1+ri(20);ans=qq;P("senior","math","f(x)=x²-"+2*pp+"x+"+(pp*pp+qq)+" 的最小值是？",ans,[ans+1,ans-1,pp*pp],"配方：f(x)=(x-"+pp+")²+"+qq+"，当 x="+pp+" 时取最小值 "+qq+"。\n考点：二次函数最值（顶点式）。\n易错：把 "+(pp*pp+qq)+" 当最小值，那是 x=0 时的值。")}
-for(i=0;i<60;i++){var A1=20+ri(80),B1=20+ri(Math.max(5,130-A1));ans=180-A1-B1;P("senior","math","△ABC 中，∠A="+A1+"°，∠B="+B1+"°，则 ∠C = ?",ans+"°",[(180-A1+B1)+"°",(A1+B1)+"°",(ans+10)+"°"],"三角形内角和 180°，∠C = 180° - "+A1+"° - "+B1+"° = "+ans+"°。\n考点：三角形内角和定理。\n易错：把 "+(A1+B1)+"° 当成 ∠C，那是另外两角之和。")}
-for(i=0;i<60;i++){var a1=1+ri(8),d=1+ri(5),n3=4+ri(12);ans=a1+(n3-1)*d;P("senior","math","等差数列 {aₙ} 中 a₁="+a1+"，公差 d="+d+"，则 a"+n3+" = ?",ans,[ans+d,ans-d,a1+n3*d],"aₙ = a₁ + (n-1)d = "+a1+" + "+(n3-1)+"×"+d+" = "+ans+"。\n考点：等差数列通项公式。\n易错：写成 a₁ + n·d，会多算一个公差。")}
-for(i=0;i<50;i++){var g1=1+ri(4),gq=2+ri(2),n4=3+ri(4);ans=g1*Math.pow(gq,n4-1);P("senior","math","等比数列 {aₙ} 中 a₁="+g1+"，公比 q="+gq+"，则 a"+n4+" = ?",ans,[ans*gq,ans/gq,g1*gq*n4],"aₙ = a₁·q^(n-1) = "+g1+"×"+gq+"^"+(n4-1)+" = "+ans+"。\n考点：等比数列通项公式。\n易错：指数写成 n 而不是 n-1。")}
-for(i=0;i<70;i++){var lb=2+ri(3),lk=1+ri(5);ans=lk;P("senior","math","log"+lb+"("+Math.pow(lb,lk)+") = ?",ans,[ans+1,ans-1,Math.pow(lb,lk)],"因为 "+lb+"^"+lk+" = "+Math.pow(lb,lk)+"，所以 log"+lb+"("+Math.pow(lb,lk)+") = "+lk+"。\n考点：对数的定义（求“几次方”）。\n易错：把真数直接当答案。")}
-for(i=0;i<40;i++){var xa=1+ri(5),xb=1+ri(5);ans=Math.pow(2,xa+xb);P("senior","math","2^"+xa+" × 2^"+xb+" = ?",ans,[Math.pow(2,xa*xb),Math.pow(2,xa)+Math.pow(2,xb),Math.pow(4,xa+xb)],"同底数幂相乘，指数相加：2^"+xa+"×2^"+xb+" = 2^"+(xa+xb)+" = "+ans+"。\n考点：指数运算法则。\n易错：把指数相乘是错的。")}
-for(i=0;i<50;i++){var cn=4+ri(6);ans=cn*(cn-1)/2;P("senior","math","从 "+cn+" 人中选出 2 人，共有多少种选法？",ans,[cn*(cn-1),cn*cn,ans*2],"C("+cn+",2) = "+cn+"×"+(cn-1)+"÷2 = "+ans+"。\n考点：组合数（不计顺序）。\n易错：用排列 "+(cn*(cn-1))+"，把顺序也算进去了。")}
-for(i=0;i<30;i++){var pn=3+ri(5);ans=pn*(pn-1);P("senior","math","从 "+pn+" 人中选 2 人分别任正、副组长，有多少种选法？",ans,[pn*(pn-1)/2,pn*pn,ans+2],"有顺序，用排列：A("+pn+",2) = "+pn+"×"+(pn-1)+" = "+ans+"。\n考点：排列与组合的区别（是否讲顺序）。\n易错：用组合 "+(pn*(pn-1)/2)+"，漏掉正副之分。")}
-for(i=0;i<40;i++){var da=1+ri(3),db=1+ri(6),x0=1+ri(3);ans=2*da*x0+db;
- P("senior","math","曲线 f(x)="+(da===1?"x²":da+"x²")+(db===1?"+x":"+"+db+"x")+" 在 x="+x0+" 处的切线斜率是？",ans,[2*da+db,da*x0+db,2*da*x0],"f′(x) = "+(2*da)+"x + "+db+"，代入 x="+x0+" 得 "+2*da+"×"+x0+"+"+db+" = "+ans+"。\n考点：导数的几何意义（切线斜率＝该点导数）。\n易错：把函数值当斜率。")}
-/* 高中物理 */
-for(i=0;i<30;i++){var pa=2+ri(8),pt=2+ri(8);ans=pa*pt;P("senior","physics","物体由静止开始匀加速，加速度 "+pa+" m/s²，"+pt+" s 末速度是多少？",ans+" m/s",[(pa*pt/2)+" m/s",(pa+pt)+" m/s",(ans*2)+" m/s"],"v = at = "+pa+" × "+pt+" = "+ans+" m/s。\n考点：匀变速直线运动速度公式。\n易错："+pa*pt/2+" 是平均速度，不是末速度。")}
-for(i=0;i<30;i++){var sa=2+ri(6),st=2+ri(6);ans=0.5*sa*st*st;P("senior","physics","物体由静止以 "+sa+" m/s² 匀加速 "+st+" s，位移是多少？",ans+" m",[(sa*st*st)+" m",(0.5*sa*st)+" m",(sa*st)+" m"],"x = ½at² = 0.5 × "+sa+" × "+st+"² = "+ans+" m。\n考点：位移公式。\n易错：漏掉 ½。")}
-for(i=0;i<30;i++){var fm=2+ri(8),fa=2+ri(8);ans=fm*fa;P("senior","physics","质量 "+fm+" kg 的物体产生 "+fa+" m/s² 的加速度，合外力是多少？",ans+" N",[(fm+fa)+" N",(fm*fa/2)+" N",(ans*2)+" N"],"F = ma = "+fm+" × "+fa+" = "+ans+" N。\n考点：牛顿第二定律。\n易错：把质量与加速度相加，量纲不对。")}
-/* 高中化学 */
-var MO=[["H₂O",18],["CO₂",44],["NaCl",58.5],["O₂",32],["CaCO₃",100],["NaOH",40]];
-for(i=0;i<40;i++){var mo=MO[i%6],nm=1+ri(4);ans=mo[1]*nm;P("senior","chemistry",nm+" mol "+mo[0]+" 的质量是多少？（M = "+mo[1]+" g/mol）",ans+" g",[(nm+mo[1])+" g",(ans/2)+" g",(mo[1]/nm)+" g"],"m = n × M = "+nm+" × "+mo[1]+" = "+ans+" g。\n考点：物质的量与摩尔质量。\n易错：n 与 M 相加，单位不成立。")}
-for(i=0;i<30;i++){var cnn=1+ri(4),vv=1+ri(4);ans=cnn/vv;P("senior","chemistry","将 "+cnn+" mol 溶质溶于水配成 "+vv+" L 溶液，物质的量浓度是多少？",ans+" mol/L",[(cnn*vv)+" mol/L",(vv/cnn)+" mol/L",(cnn+vv)+" mol/L"],"c = n / V = "+cnn+" ÷ "+vv+" = "+ans+" mol/L。\n考点：物质的量浓度定义式。\n易错：把浓度写成 n×V。")}
-/* 高中英语时态 */
-var TE=[["Since 2019, {S}","live","has lived","in this city","since + 时间点提示现在完成时，用 have/has + 过去分词。"],
-["Yesterday {S}","go","went","to the library","yesterday 是明确过去时间，用一般过去时。"],
-["Look! {S}","run","is running","on the playground","Look! 提示此刻正在发生，用 be + 动词-ing。"],
-["Tomorrow {S}","visit","will visit","the museum","tomorrow 提示将来，用 will + 动词原形。"],
-["By last Friday, {S}","finish","had finished","the report","by + 过去时间，表示“过去的过去”，用过去完成时。"]];
-for(i=0;i<20;i++){var te=TE[i%5],sj=["he","Lucy","Tom","my sister"][Math.floor(i/5)%4],hd=te[0].replace("{S}",sj);
- P("senior","english",hd+" ______ ("+te[1]+") "+te[3]+".",te[2],[te[1],te[1]+"ing",te[1]+"s"],"时间标志："+hd+"。\n"+te[4]+"\n正确答案："+te[2]+"。\n考点：时态标志词与谓语形式。\n易错：只看主语不看时间状语。")}
-/* 事实题 */
-var F=[["primary","chinese","“停车坐爱枫林晚”中“坐”的意思是：",["坐下","因为","座位","乘坐"],1,"出自杜牧《山行》，“坐”是“因为”。\n考点：古诗文一词多义。"],
-["junior","chinese","“先天下之忧而忧，后天下之乐而乐”出自：",["《岳阳楼记》","《醉翁亭记》","《小石潭记》","《桃花源记》"],0,"出自范仲淹《岳阳楼记》，全文主旨句。"],
-["junior","chemistry","下列属于混合物的是：",["蒸馏水","氧气","空气","二氧化碳"],2,"空气由多种物质组成，是混合物。"],
-["junior","history","中国近代史的开端是：",["甲午中日战争","鸦片战争","辛亥革命","五四运动"],1,"1840 年鸦片战争后中国开始沦为半殖民地半封建社会。"],
-["senior","chemistry","下列属于氧化还原反应的是：",["NaOH + HCl → NaCl + H₂O","CaCO₃ → CaO + CO₂↑","Zn + 2HCl → ZnCl₂ + H₂↑","CO₂ + H₂O → H₂CO₃"],2,"判断标准是元素化合价是否变化：Zn 由 0 升到 +2，H 由 +1 降到 0。"],
-["senior","biology","真核细胞中有氧呼吸的主要场所是：",["细胞质基质","线粒体","核糖体","高尔基体"],1,"有氧呼吸第二、三阶段在线粒体进行。"],
-["senior","history","《中华民国临时约法》颁布于：",["1911 年","1912 年","1913 年","1919 年"],1,"1912 年 3 月由南京临时参议院颁布。"],
-["senior","geography","地球自转产生的地理现象是：",["四季更替","昼夜交替","五带划分","正午太阳高度变化"],1,"自转造成昼夜交替和时差；其余由公转与黄赤交角形成。"],
-["senior","politics","我国的根本政治制度是：",["民族区域自治制度","人民代表大会制度","基层群众自治制度","中国共产党领导的多党合作和政治协商制度"],1,"人民代表大会制度是根本政治制度，其余为基本政治制度。"],
-["senior","chinese","“青，取之于蓝，而青于蓝”出自：",["《劝学》","《师说》","《论语》","《孟子》"],0,"出自荀子《劝学》。"],
-["senior","chinese","“师者，所以传道受业解惑也”的作者是：",["韩愈","柳宗元","欧阳修","苏轼"],0,"出自韩愈《师说》。"],
-["senior","chinese","“落霞与孤鹜齐飞，秋水共长天一色”出自：",["《滕王阁序》","《岳阳楼记》","《赤壁赋》","《兰亭集序》"],0,"出自王勃《滕王阁序》。"],
-["senior","chinese","“同是天涯沦落人，相逢何必曾相识”出自：",["《琵琶行》","《长恨歌》","《卖炭翁》","《秦妇吟》"],0,"出自白居易《琵琶行》。"],
-["senior","chinese","下列作品属于辛弃疾的是：",["《永遇乐·京口北固亭怀古》","《声声慢》","《雨霖铃》","《扬州慢》"],0,"辛弃疾豪放派；《声声慢》李清照、《雨霖铃》柳永、《扬州慢》姜夔。"],
-["senior","history","秦统一六国的时间是：",["公元前 221 年","公元前 356 年","公元前 202 年","公元 220 年"],0,"公元前 221 年秦灭齐完成统一。"],
-["senior","history","中共十一届三中全会召开于：",["1978 年","1949 年","1956 年","1992 年"],0,"1978 年 12 月，作出改革开放决策。"],
-["senior","geography","长江发源于：",["唐古拉山脉","巴颜喀拉山脉","天山山脉","秦岭"],0,"长江源头在各拉丹冬雪山；黄河发源于巴颜喀拉山。"],
-["senior","geography","我国最大的淡水湖是：",["鄱阳湖","洞庭湖","太湖","青海湖"],0,"鄱阳湖最大淡水湖；青海湖最大但为咸水湖。"],
-["senior","biology","光合作用的场所是：",["叶绿体","线粒体","核糖体","内质网"],0,"叶绿体含光合色素；线粒体是有氧呼吸主要场所。"],
-["senior","biology","DNA 双螺旋结构模型提出于：",["1953 年","1865 年","1928 年","1972 年"],0,"1953 年沃森和克里克提出。"],
-["senior","politics","我国的最高国家权力机关是：",["全国人民代表大会","国务院","最高人民法院","中共中央"],0,"全国人大是最高国家权力机关。"],
-["senior","politics","国家的根本法是：",["宪法","民法典","刑法","立法法"],0,"宪法具有最高法律效力。"]];
-for(i=0;i<F.length;i++){QB.push({s:F[i][0],sub:F[i][1],q:F[i][2],o:F[i][3],a:F[i][4],e:F[i][5]})}
-var seen={},Q2=[];
-QB.forEach(function(x){if(!seen[x.q]){seen[x.q]=1;Q2.push(x)}});
-QB=Q2;
-var gg=0;
-while(QB.length<1000&&gg<6000){gg++;
- var na=101+(gg*37)%899,nb=11+(gg*17)%88,mm=11+(gg*23)%88,nn=11+(gg*29)%88;
- if(gg%3===0){ans=na-nb;P("primary","math","计算："+na+" - "+nb+" = ?",ans,[ans+10,ans-10,ans+1],na+" - "+nb+" = "+ans+"。\n考点：三位数减法，注意连续退位。")}
- else if(gg%3===1){ans=mm*nn;P("primary","math","计算："+mm+" × "+nn+" = ?",ans,[ans+mm,ans-nn,ans+10],"两位数乘法："+mm+" × "+nn+" = "+ans+"。\n方法：拆成 "+mm+"×"+(Math.floor(nn/10)*10)+" + "+mm+"×"+(nn%10)+" 再相加。\n考点：乘法分配律。")}
- else{ans=na+nb;P("primary","math","计算："+na+" + "+nb+" = ?",ans,[ans+10,ans-10,ans+1],na+" + "+nb+" = "+ans+"。\n考点：三位数加法，注意连续进位。")}}
-/* 真题 */
-var EOL="https://gaokao.eol.cn/shiti/";
-var EXAM=[["2025 高考数学·全国一卷（PDF 详解）","百度网盘 · 提取码 1234","https://pan.baidu.com/s/1F7MMS7owmrroj-do14iryA?pwd=1234"],
-["北京四中·高一（上）期中数学真题","百度网盘 · 提取码 4ndt","https://pan.baidu.com/s/1qgA7WAN2D1lUUfEAIPco3g?pwd=4ndt"],
-["高考真题·数学 2016—2025","教育在线 试题中心 · 数学","https://gaokao.eol.cn/shiti/sx/"],
-["高考真题·语文 2016—2025","教育在线 · 语文","https://gaokao.eol.cn/shiti/yw/"],
-["高考真题·英语 2016—2025","教育在线 · 英语","https://gaokao.eol.cn/shiti/yy/"],
-["高考真题·物理 2016—2025","教育在线 · 物理","https://gaokao.eol.cn/shiti/wl/"],
-["高考真题·化学 2016—2025","教育在线 · 化学","https://gaokao.eol.cn/shiti/hx/"],
-["高考真题·生物 2016—2025","教育在线 · 生物","https://gaokao.eol.cn/shiti/sw/"],
-["高考真题·历史 2016—2025","教育在线 · 历史","https://gaokao.eol.cn/shiti/ls/"],
-["高考真题·地理 2016—2025","教育在线 · 地理","https://gaokao.eol.cn/shiti/dl/"],
-["高考真题·政治 2016—2025","教育在线 · 政治","https://gaokao.eol.cn/shiti/zz/"],
-["全部年份 · 试题中心首页","按年份、地区筛选",EOL]];
-/* 界面 */
-var K="zhixue_k12_v4";
-var S=JSON.parse(localStorage.getItem(K)||'{"stage":"primary","subj":null,"size":10,"wrong":[],"done":0,"right":0}');
-function sv(){localStorage.setItem(K,JSON.stringify(S))}
-function $(s){return document.querySelector(s)}
-function subN(id){for(var i=0;i<SUB.length;i++)if(SUB[i][0]===id)return SUB[i][1];return id}
-function subI(id){for(var i=0;i<SUB.length;i++)if(SUB[i][0]===id)return SUB[i][2];return "📘"}
-function cs(st,sb){var a=LIB[st]&&LIB[st][sb];return (a&&a.length)?a:[]}
-function bk(st,sb){return QB.filter(function(q){return q.s===st&&q.sub===sb})}
-function totC(){var n=0;Object.keys(LIB).forEach(function(s){Object.keys(LIB[s]).forEach(function(k){n+=LIB[s][k].length})});return n}
-function drawSubs(){
-  $("#subs").innerHTML=SS[S.stage].map(function(id){return '<div class="sc" data-sub="'+id+'"><div>'+subI(id)+'</div><div class="n">'+subN(id)+'</div><div class="c">'+cs(S.stage,id).length+' 门课程 · '+bk(S.stage,id).length+' 道题</div></div>'}).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.sc'),function(el){el.onclick=function(){showRes(el.getAttribute('data-sub'))}});
-}
-function showRes(sb){
-  S.subj=sb;sv();
-  $("#rt").textContent=SMN[S.stage]+" · "+subN(sb)+" · 课程目录";
-  $("#rl").innerHTML=cs(S.stage,sb).map(function(it){return '<div class="cs"><div>'+(it.k==="exam"?'📄':'▶️')+'</div><div class="cn"><b>'+it.t+'</b><span>'+(it.n||'')+'</span></div><a class="go'+(it.k==="exam"?' r':'')+'" href="'+it.u+'" target="_blank" rel="noopener">'+(it.k==="exam"?'看真题':'打开')+'</a></div>'}).join('')
-   +'<div class="cs" style="background:#f7faff"><div>✍️</div><div class="cn"><b>同步练习 · '+SMN[S.stage]+subN(sb)+'</b><span>'+bk(S.stage,sb).length+' 道题，答完立即出 AI 老师逐步讲解</span></div><a class="go g" href="javascript:void 0" onclick="startQuiz()">做题</a></div>';
-  $("#res").className="";$("#res").scrollIntoView({behavior:"smooth"});
-}
-var cur=[];
-function startQuiz(){
-  if(!S.subj){go(1);return}
-  var all=bk(S.stage,S.subj);
-  for(var i=all.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=all[i];all[i]=all[j];all[j]=t}
-  cur=S.size?all.slice(0,S.size):all;
-  $("#qt").textContent=SMN[S.stage]+" · "+subN(S.subj)+" · "+cur.length+" / "+bk(S.stage,S.subj).length+" 题";
-  if(!cur.length){$("#ql").innerHTML='<p class="tip">该科题目正在补充，可先看课程。</p>';go(2);return}
-  $("#ql").innerHTML=cur.map(function(q,i){return '<div class="q" data-i="'+i+'"><div class="s">'+(i+1)+'. '+q.q+'</div>'+q.o.map(function(o,j){return '<div class="op" data-j="'+j+'"><span class="k">'+'ABCD'[j]+'</span><span>'+o+'</span></div>'}).join('')+'<div class="ai"></div></div>'}).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.q'),function(box,i){
-    var q=cur[i],ops=box.querySelectorAll('.op');
-    Array.prototype.forEach.call(ops,function(op){
-      op.onclick=function(){
-        if(box.getAttribute('data-done'))return;box.setAttribute('data-done','1');
-        var jp=+op.getAttribute('data-j');
-        Array.prototype.forEach.call(ops,function(o,k){if(k===q.a)o.className='op ok';else if(k===jp)o.className='op no'});
-        var ok=jp===q.a;S.done++;if(ok)S.right++;else S.wrong.push({sub:q.sub,q:q.q,a:q.a,o:q.o,e:q.e});
-        sv();stat();
-        var ai=box.querySelector('.ai');ai.style.display='block';
-        ai.innerHTML=(ok?'✅ <b>答对了</b>\n':'❌ <b>正确答案：'+'ABCD'[q.a]+'．'+q.o[q.a]+'</b>\n')+'👩‍🏫 <b>AI 老师讲解：</b>\n'+q.e;
-      };
-    });
-  });
-  go(2);
-}
-function drawExam(){$("#el").innerHTML=EXAM.map(function(e){return '<div class="cs"><div>📄</div><div class="cn"><b>'+e[0]+'</b><span>'+e[1]+'</span></div><a class="go r" href="'+e[2]+'" target="_blank" rel="noopener">打开</a></div>'}).join('')}
-function drawWrong(){
-  var w=S.wrong||[];
-  $("#wl").innerHTML=w.length?w.slice().reverse().map(function(q){return '<div class="cs" style="display:block"><b>'+subN(q.sub)+'｜'+q.q+'</b><div class="tip">正确答案：'+'ABCD'[q.a]+'．'+q.o[q.a]+'</div><div class="ai" style="display:block">'+q.e+'</div></div>'}).join(''):'<p class="tip">还没有错题，去练习试试。</p>';
-}
-function stat(){$("#c1").textContent=totC();$("#c2").textContent=QB.length;$("#c3").textContent=EXAM.length;$("#c4").textContent=S.done?Math.round(S.right/S.done*100)+"%":"—"}
-function go(n){
-  for(var i=1;i<=4;i++){if(document.getElementById("p"+i))document.getElementById("p"+i).className=i===n?"":"hd"}
-  Array.prototype.forEach.call(document.querySelectorAll('.nav div'),function(d){d.className=d.getAttribute('data-go')===String(n)?'on':''});
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(n===3)drawExam();if(n===4)drawWrong();
-}
-Array.prototype.forEach.call(document.querySelectorAll('.nav div'),function(d){d.onclick=function(){
-  var n=+d.getAttribute('data-go');
-  if(n===2&&!S.subj){go(1);return}
-  if(n===2)startQuiz();else go(n);
-}});
-Array.prototype.forEach.call(document.querySelectorAll('#sg button'),function(b){b.onclick=function(){
-  Array.prototype.forEach.call(document.querySelectorAll('#sg button'),function(x){x.className=''});
-  b.className='on';S.stage=b.getAttribute('data-s');S.subj=null;sv();$("#res").className='hd';drawSubs();
-}});
-Array.prototype.forEach.call(document.querySelectorAll('.bar b'),function(b){b.onclick=function(){
-  Array.prototype.forEach.call(document.querySelectorAll('.bar b'),function(x){x.className=''});
-  b.className='on';S.size=+b.getAttribute('data-n');sv();startQuiz();
-}});
-$("#bk").onclick=function(){go(1)};$("#rs").onclick=function(){startQuiz()};
-drawSubs();stat();
-</script>
+<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/d1.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q1.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q2.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q3.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q4.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/ui.js"></script>
 </body>
 </html>
