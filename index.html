@@ -49,6 +49,7 @@ h2::before{content:"";width:4px;height:16px;background:var(--red);border-radius:
 .list{display:flex;flex-direction:column;gap:10px}
 .res{
   background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  transition:.26s;
 }
 .res .t{font-weight:600;font-size:14px}
 .res .m{font-size:12px;color:var(--muted);margin:3px 0 10px}
@@ -90,17 +91,32 @@ h2::before{content:"";width:4px;height:16px;background:var(--red);border-radius:
 footer{text-align:center;font-size:11px;color:#98a3b8;padding:20px 0 10px}
 .chip{display:inline-block;font-size:11px;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .chip.b{background:var(--navy)}
+.chip.g{background:var(--ok)}
+.course{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;
+  display:flex;align-items:center;gap:10px;transition:.26s
+}
+.course:hover{border-color:#b9cdea;box-shadow:0 6px 16px rgba(20,69,122,.08)}
+.course .ci{font-size:19px;flex:0 0 auto}
+.course .cn{flex:1;min-width:0}
+.course .cn b{display:block;font-size:14px;font-weight:600}
+.course .cn span{font-size:12px;color:var(--muted)}
+.course .go{
+  flex:0 0 auto;background:var(--navy);color:#fff;border-radius:9px;padding:6px 12px;
+  font-size:13px;text-decoration:none
+}
+.course .go.gray{background:#eef3fb;color:var(--navy)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1>智学 K12 · 全学段学习中心</h1>
-    <div class="sub">小学 · 初中 · 高中　视频课 / 同步练习 / 真题 / AI 讲解</div>
+    <div class="sub">小学 · 初中 · 高中　视频课 / 真题 / 同步练习 / AI 讲解</div>
     <div class="stats">
       <div class="stat"><b>3</b>学段</div>
-      <div class="stat"><b>9</b>学科</div>
-      <div class="stat"><b id="qnum">0</b>道题</div>
+      <div class="stat"><b id="cnum">0</b>门课程</div>
+      <div class="stat"><b id="qnum">0</b>道练习</div>
       <div class="stat"><b id="acc">—</b>正确率</div>
     </div>
   </div>
@@ -117,15 +133,15 @@ footer{text-align:center;font-size:11px;color:#98a3b8;padding:20px 0 10px}
     <div class="grid" id="subjectGrid"></div>
 
     <div id="resBox" class="hide">
-      <h2 id="resTitle">资源</h2>
+      <h2 id="resTitle">课程目录</h2>
       <div class="list" id="resList"></div>
     </div>
-    <p class="tip">点「视频课」直达免费课程页；点「练习」进入做题；点「真题」查看历年试题资源。</p>
+    <p class="tip">点课程直接打开视频/课件（网盘课程已带提取码，打开即可看）。</p>
   </section>
 
   <section id="page-quiz" class="hide">
     <div class="seg">
-      <button id="backToLearn">← 返回学科</button>
+      <button id="backToLearn">← 返回目录</button>
       <button id="resetQuiz">重新开始</button>
     </div>
     <h2 id="quizTitle">练习</h2>
@@ -140,12 +156,12 @@ footer{text-align:center;font-size:11px;color:#98a3b8;padding:20px 0 10px}
 </div>
 
 <div class="nav">
-  <div data-go="learn" class="on"><span class="i">📚</span>学习</div>
+  <div data-go="learn" class="on"><span class="i">📚</span>目录</div>
   <div data-go="quiz"><span class="i">✍️</span>练习</div>
   <div data-go="wrong"><span class="i">🗂️</span>错题</div>
 </div>
 
-<footer>智学 K12 · 资源均指向公开免费平台 · 题目与解析为内置教研内容</footer>
+<footer>课程资源来自公开网盘分享与官方免费平台 · 题目与解析为内置教研内容</footer>
 
 <script>
 const SUBJECTS = [
@@ -153,80 +169,173 @@ const SUBJECTS = [
   {id:'physics',n:'物理',i:'🧪'},{id:'chemistry',n:'化学',i:'⚗️'},{id:'biology',n:'生物',i:'🧬'},
   {id:'history',n:'历史',i:'🏛️'},{id:'geography',n:'地理',i:'🌏'},{id:'politics',n:'政治',i:'⚖️'}
 ];
-
 const STAGE_SUBJECTS = {
   primary:['chinese','math','english'],
   junior:['chinese','math','english','physics','chemistry','biology','history','geography','politics'],
   senior:['chinese','math','english','physics','chemistry','biology','history','geography','politics']
 };
-
 const PORTAL = {
   course:'https://basic.smartedu.cn/',
-  book:'https://basic.smartedu.cn/tchMaterial',
-  exam:'https://basic.smartedu.cn/',
-  bili:'https://search.bilibili.com/all?keyword='
+  book:'https://basic.smartedu.cn/tchMaterial'
+};
+
+/* ---------- 真实课程资源 ---------- */
+const XY = 'https://pan.baidu.com/s/1D5lgeyxuQ_pEkn8LU4XxYQ?pwd=rvjw';
+const XY_NOTE = '网盘提取码 rvjw · 打开后进入对应文件夹';
+function c(t,u,note,kind){return {t:t,u:u,note:note||'',kind:kind||'video'}}
+
+const LIB = {
+  primary:{
+    chinese:[
+      c('学而思·小学语文 阅读+作文',XY,'小学语文阅读与写作专项'),
+      c('学而思·畅享语文 1—6 年级',XY,'六个年级全套同步'),
+      c('学而思·尔雅语文 1—5 年级',XY,'大语文素养课')
+    ],
+    math:[
+      c('小学数学·人教版 1—6 年级',XY,'教材同步精讲'),
+      c('小学数学·北师大版 2—6 年级',XY,'教材同步精讲'),
+      c('小学数学·苏教版 1—6 年级',XY,'教材同步精讲'),
+      c('小学奥数 1—6 年级',XY,'思维拓展'),
+      c('学而思·七大能力',XY,'低年级能力训练')
+    ],
+    english:[
+      c('小学英语 1—6 年级',XY,'词汇 · 语法 · 听说')
+    ]
+  },
+  junior:{
+    math:[
+      c('初一上学期数学满分冲刺班（人教版）',XY,'网盘内「初中高中数学视频」'),
+      c('初二上学期数学预习领先班（人教版）',XY,'网盘内「初中高中数学视频」'),
+      c('2012 中考一、二轮复习数学联报班',XY,'网盘内「初中高中数学视频」'),
+      c('中考数学 108—120 分冲刺（代数 / 几何 / 代几综合）',XY,'网盘内「初中高中数学视频」'),
+      c('几何辅助线秘籍（配套视频+讲义）',XY,'网盘内「初中高中数学视频」'),
+      c('初中数学竞赛课程（学而思）',XY,'网盘内「学而思初中数学竞赛课程」')
+    ],
+    chemistry:[
+      c('北京四中·初三化学同步班','https://pan.baidu.com/s/1o7t9niq','北京四中名师 · 按章目录'),
+      c('北京四中·初三化学中考复习班','https://pan.baidu.com/s/1kUpB66r','北京四中名师 · 中考总复习'),
+      c('初三化学暑假预习班（陈潭飞）','https://pan.baidu.com/s/1c1m1ZUC','15 讲 · 上册同步'),
+      c('初三化学寒假预习班（陈潭飞）','https://pan.baidu.com/s/1dDWQUtV','12 讲 · 下册同步'),
+      c('初三化学同步强化班（江成）','https://pan.baidu.com/s/1mhywZnM','17 讲'),
+      c('初三化学中考复习班（陈潭飞）','https://pan.baidu.com/s/1hqNXvpU','一轮复习全 22 讲')
+    ],
+    chinese:[c('初中语文·古诗文与阅读专项（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    english:[c('初中英语·同步与听说（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    physics:[c('初中物理·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    biology:[c('初中生物·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    history:[c('初中历史·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    geography:[c('初中地理·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    politics:[c('初中道德与法治·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')]
+  },
+  senior:{
+    chemistry:[
+      c('高中化学·必修一预习班','https://pan.baidu.com/s/1pK0YJPL','15 讲 · 实验/离子/氧化还原/计量'),
+      c('高中化学·必修一预习班（赵文乐）','https://pan.baidu.com/s/1i3SFf6X','15 讲'),
+      c('高中化学·必修一同步班（郑瑞 30 讲）','https://pan.baidu.com/s/1Qw1xkvCZIRBleiXTmXyLGQ','30 讲 · 含讲义'),
+      c('高中化学·必修一同步班（姜老师）','https://pan.baidu.com/s/1kUaI1FL','15 讲'),
+      c('高中化学·必修一强化班','https://pan.baidu.com/s/1eRlcg2A','15 讲 · 常考题型'),
+      c('高中化学·必修一复习班','https://pan.baidu.com/s/1dEcW9qx','15 讲'),
+      c('高中化学·黄冈中学必修一课堂实录','https://pan.baidu.com/s/1IdZ6A','40+ 节 · 按章节 rmvb'),
+      c('高中化学·必修二同步强化班','https://pan.baidu.com/s/1kTNlsRt','15 讲 · 周期律/化学键/原电池'),
+      c('高中化学·必修二假期辅导','https://pan.baidu.com/s/1BHyG4-TdvsxboPoHNlgS4w','15 讲'),
+      c('高中化学·黄冈中学必修二课堂实录','https://pan.baidu.com/s/1sk4r9et','按章节课堂实录'),
+      c('高中化学·选修四同步班（郑瑞）','https://pan.baidu.com/s/1YsZAA','15 讲 · 反应原理'),
+      c('高中化学·选修四强化班（郑瑞 45 讲）','https://pan.baidu.com/s/1gdWMTGJ','45 讲'),
+      c('高中化学·选修四复习班','https://pan.baidu.com/s/1kUikbmJ','15 讲'),
+      c('高中化学·黄冈中学选修四课堂实录','https://pan.baidu.com/s/1PbUvluyv52xqX4xmYwKaRQ','按章节课堂实录'),
+      c('高中化学·选修五预习班','https://pan.baidu.com/s/1geu34hd','15 讲 · 有机化学'),
+      c('高中化学·选修五强化班（郑瑞）','https://pan.baidu.com/s/1nu5gBBr','16 讲'),
+      c('高中化学·选修五复习班','https://pan.baidu.com/s/1o6TQPdg','15 讲'),
+      c('高中化学·黄冈中学选修五课堂实录','https://pan.baidu.com/s/1eRtiIMu','按章节课堂实录'),
+      c('高中化学·选修三同步班（郑瑞）','https://pan.baidu.com/s/1dEeY42d','14 讲 · 物质结构'),
+      c('高中化学·选修三复习班','https://pan.baidu.com/s/1hqRvl0S','7 讲'),
+      c('高中化学·黄冈中学选修三课堂实录','https://pan.baidu.com/s/1mhkOWPi','按章节课堂实录'),
+      c('高中化学·高考总复习','https://pan.baidu.com/s/1603Z-0qxgcwp2AYdPyLygQ','15+ 讲 · 一轮体系'),
+      c('高中化学·60 分钟搞定系列','https://pan.baidu.com/s/1c1o3eQ8','电化学/平衡/实验/推断专题'),
+      c('高中化学·通用模型解题法','https://pan.baidu.com/s/1dEgZ3jj','模型解题 + 卡片'),
+      c('高中化学·乐乐课堂选修五微课','https://pan.baidu.com/s/1rcY895QxKkCAAARpcPkrVQ','11 节短视频')
+    ],
+    math:[
+      c('北京四中·2021—2022 学年高一（上）期中数学试卷','https://pan.baidu.com/s/1qgA7WAN2D1lUUfEAIPco3g?pwd=4ndt','PDF 真题 · 提取码 4ndt','exam'),
+      c('高中数学·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费'),
+      c('高中数学·电子教材（人教A版）',PORTAL.book,'官方电子课本')
+    ],
+    chinese:[
+      c('高中语文·古诗文与整本书阅读（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费'),
+      c('高中语文·电子教材',PORTAL.book,'官方电子课本')
+    ],
+    english:[
+      c('高中英语·同步与语法写作（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费'),
+      c('高中英语·电子教材',PORTAL.book,'官方电子课本')
+    ],
+    physics:[c('高中物理·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    biology:[c('高中生物·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    history:[c('高中历史·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    geography:[c('高中地理·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')],
+    politics:[c('高中政治·同步精讲（官方平台）',PORTAL.course,'国家中小学智慧教育平台 · 免费')]
+  }
 };
 
 const QUESTION_BANK = [
   {s:'primary',sub:'math',q:'小明有 12 颗糖，平均分给 4 个同学，每人分到几颗？',o:['2 颗','3 颗','4 颗','6 颗'],a:1,
-   e:'总数 12 除以份数 4，12 ÷ 4 = 3（颗）。平均分的核心是“总数量 ÷ 总份数 = 每份数量”，抓住这两个量就不会错。'},
+   e:'总数 12 除以份数 4，12 ÷ 4 = 3（颗）。平均分的核心是“总数量 ÷ 总份数 = 每份数量”。'},
   {s:'primary',sub:'math',q:'一个长方形长 8 厘米、宽 5 厘米，它的周长是多少？',o:['13 厘米','26 厘米','40 厘米','80 厘米'],a:1,
-   e:'长方形周长 =（长 + 宽）× 2 =（8 + 5）× 2 = 26 厘米。注意 40 是面积（平方厘米），不要混淆周长和面积。'},
+   e:'长方形周长 =（长 + 宽）× 2 =（8 + 5）× 2 = 26 厘米。40 是面积，不要混淆周长和面积。'},
   {s:'primary',sub:'chinese',q:'“停车坐爱枫林晚”中“坐”的意思是：',o:['坐下','因为','座位','乘坐'],a:1,
-   e:'出自杜牧《山行》。“坐”在此处是“因为”的意思，即“因为喜爱这枫林晚景而停下车来”。古诗中一词多义很常见，要结合句子意思理解。'},
+   e:'出自杜牧《山行》。“坐”在此处是“因为”，即因为喜爱这枫林晚景而停下车来。'},
   {s:'primary',sub:'english',q:'— How old are you?  — ______',o:['I am fine.','I am ten.','It is ten.','Yes, I am.'],a:1,
-   e:'How old 询问年龄，回答用 “I am + 数字（+ years old）”。I am ten 表示“我十岁”，符合问句。'},
+   e:'How old 询问年龄，回答用 “I am + 数字（+ years old）”。'},
   {s:'junior',sub:'math',q:'若 x² - 5x + 6 = 0，则 x 的值为：',o:['1 或 6','2 或 3','-2 或 -3','0 或 5'],a:1,
    e:'因式分解：x² - 5x + 6 = (x - 2)(x - 3) = 0，所以 x = 2 或 x = 3。十字相乘是这类题最快的方法。'},
   {s:'junior',sub:'physics',q:'物体做匀速直线运动，速度 5 m/s，10 秒内通过的路程是：',o:['0.5 m','2 m','50 m','500 m'],a:2,
-   e:'s = v·t = 5 m/s × 10 s = 50 m。匀速直线运动中速度不变，路程与时间成正比，单位要保持一致。'},
+   e:'s = v·t = 5 m/s × 10 s = 50 m。速度不变时路程与时间成正比。'},
   {s:'junior',sub:'chemistry',q:'下列物质中属于混合物的是：',o:['蒸馏水','氧气','空气','二氧化碳'],a:2,
-   e:'空气由氮气、氧气、二氧化碳、稀有气体等组成，是混合物；蒸馏水、氧气、二氧化碳都只由一种物质组成，是纯净物。'},
+   e:'空气由氮气、氧气、二氧化碳、稀有气体等组成，是混合物；其余均只由一种物质组成。'},
   {s:'junior',sub:'chinese',q:'“先天下之忧而忧，后天下之乐而乐”出自：',o:['《岳阳楼记》','《醉翁亭记》','《小石潭记》','《桃花源记》'],a:0,
-   e:'出自范仲淹《岳阳楼记》。这句是全文主旨句，表达作者“以天下为己任”的政治抱负。'},
+   e:'出自范仲淹《岳阳楼记》，是全文主旨句，表达“以天下为己任”的抱负。'},
   {s:'junior',sub:'history',q:'中国近代史的开端是：',o:['甲午中日战争','鸦片战争','辛亥革命','五四运动'],a:1,
-   e:'1840 年鸦片战争后中国开始沦为半殖民地半封建社会，因此被视为中国近代史的开端；辛亥革命是旧民主主义革命的高潮。'},
+   e:'1840 年鸦片战争后中国开始沦为半殖民地半封建社会，被视为近代史开端。'},
   {s:'junior',sub:'english',q:'He ______ to school by bike every day.',o:['go','goes','going','went'],a:1,
-   e:'every day 表示一般现在时，主语 He 是第三人称单数，动词要加 -s，所以用 goes。'},
+   e:'every day 表示一般现在时，主语 He 为第三人称单数，动词加 -s。'},
   {s:'senior',sub:'math',q:'函数 f(x)=x²-4x+3 的最小值是：',o:['-1','0','1','3'],a:0,
-   e:'配方：f(x)=(x-2)²-1，当 x=2 时取最小值 -1。二次函数最值看顶点，顶点横坐标 x=-b/2a=2。'},
+   e:'配方：f(x)=(x-2)²-1，x=2 时取最小值 -1；顶点横坐标 x=-b/2a=2。'},
   {s:'senior',sub:'math',q:'若 sinα = 3/5 且 α 为第一象限角，则 cosα =',o:['4/5','-4/5','3/4','5/4'],a:0,
-   e:'由 sin²α + cos²α = 1 得 cos²α = 1 - 9/25 = 16/25。α 在第一象限 cosα > 0，故 cosα = 4/5。'},
+   e:'cos²α = 1 - 9/25 = 16/25，第一象限 cosα > 0，故 cosα = 4/5。'},
   {s:'senior',sub:'physics',q:'物体做自由落体运动，2 秒末的速度约为（g 取 10 m/s²）：',o:['5 m/s','10 m/s','20 m/s','40 m/s'],a:2,
-   e:'v = gt = 10 × 2 = 20 m/s。自由落体初速度为零、加速度为 g，是匀加速直线运动。'},
+   e:'v = gt = 10 × 2 = 20 m/s。自由落体初速为零、加速度为 g。'},
   {s:'senior',sub:'chemistry',q:'下列反应属于氧化还原反应的是：',o:['NaOH + HCl → NaCl + H₂O','CaCO₃ → CaO + CO₂↑','Zn + 2HCl → ZnCl₂ + H₂↑','CO₂ + H₂O → H₂CO₃'],a:2,
-   e:'判断标准是元素化合价是否变化。Zn 由 0 价升到 +2，H 由 +1 降到 0，有化合价升降，属于氧化还原反应。'},
+   e:'看化合价是否变化：Zn 由 0 升到 +2，H 由 +1 降到 0，有升降即为氧化还原。'},
   {s:'senior',sub:'biology',q:'真核细胞中，有氧呼吸的主要场所是：',o:['细胞质基质','线粒体','核糖体','高尔基体'],a:1,
-   e:'有氧呼吸第二阶段（三羧酸循环）和第三阶段（电子传递链）都在线粒体中进行，是主要场所；第一阶段在细胞质基质。'},
+   e:'第二、三阶段均在线粒体进行，是主要场所；第一阶段在细胞质基质。'},
   {s:'senior',sub:'history',q:'《中华民国临时约法》颁布于：',o:['1911 年','1912 年','1913 年','1919 年'],a:1,
-   e:'1912 年 3 月由南京临时参议院颁布，是中国第一部具有资产阶级共和国宪法性质的文件。'},
+   e:'1912 年 3 月由南京临时参议院颁布，确立三权分立与责任内阁制。'},
   {s:'senior',sub:'english',q:'It is the third time that he ______ this mistake.',o:['makes','made','has made','will make'],a:2,
-   e:'“It is the … time that …” 句型中从句用现在完成时，强调到目前已经发生的次数，所以用 has made。'},
+   e:'“It is the … time that …” 从句用现在完成时，强调到目前已发生的次数。'},
   {s:'senior',sub:'geography',q:'地球自转产生的地理现象是：',o:['四季更替','昼夜交替','五带划分','正午太阳高度变化'],a:1,
-   e:'地球自转（约 24 小时一周）造成昼夜交替和时差；四季更替、五带划分、正午太阳高度变化由公转和黄赤交角引起。'},
+   e:'自转造成昼夜交替和时差；其余由公转与黄赤交角引起。'},
   {s:'senior',sub:'politics',q:'我国的根本政治制度是：',o:['民族区域自治制度','人民代表大会制度','基层群众自治制度','中国共产党领导的多党合作和政治协商制度'],a:1,
-   e:'人民代表大会制度是我国的根本政治制度；其余三项是基本政治制度。'}
+   e:'人民代表大会制度是根本政治制度，其余三项是基本政治制度。'}
 ];
 
-const LS_KEY='zhixue_k12_v1';
+const LS_KEY='zhixue_k12_v2';
 let state = JSON.parse(localStorage.getItem(LS_KEY)||'{"stage":"primary","subject":null,"wrong":[],"done":0,"right":0}');
 function save(){localStorage.setItem(LS_KEY,JSON.stringify(state))}
-
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-
 function subjectName(id){const f=SUBJECTS.find(x=>x.id===id);return f?f.n:id}
 function subjectIcon(id){const f=SUBJECTS.find(x=>x.id===id);return f?f.i:'📘'}
+function coursesOf(stage,sub){(LIB[stage]&&LIB[stage][sub])||[]}
+function totalCourses(){let n=0;Object.keys(LIB).forEach(s=>Object.keys(LIB[s]).forEach(k=>n+=LIB[s][k].length));return n}
 
 function renderSubjects(){
-  const ids = STAGE_SUBJECTS[state.stage];
-  const g = $('#subjectGrid');
-  g.innerHTML = ids.map(id=>{
-    const n = QUESTION_BANK.filter(q=>q.s===state.stage&&q.sub===id).length;
+  const g=$('#subjectGrid');
+  g.innerHTML=STAGE_SUBJECTS[state.stage].map(id=>{
+    const cn=coursesOf(state.stage,id).length;
+    const qn=QUESTION_BANK.filter(q=>q.s===state.stage&&q.sub===id).length;
     return `<div class="sub-card" data-sub="${id}">
       <div class="ico">${subjectIcon(id)}</div>
       <div class="nm">${subjectName(id)}</div>
-      <div class="cnt">${n} 道练习 · 视频 / 真题</div>
+      <div class="cnt">${cn} 门课程 · ${qn} 道练习</div>
     </div>`;
   }).join('');
   $$('.sub-card').forEach(el=>el.onclick=()=>showResources(el.dataset.sub));
@@ -235,68 +344,54 @@ function renderSubjects(){
 function showResources(sub){
   state.subject=sub;save();
   const stageName={primary:'小学',junior:'初中',senior:'高中'}[state.stage];
-  $('#resTitle').textContent = `${stageName} · ${subjectName(sub)}`;
-  const kw = encodeURIComponent(`${stageName}${subjectName(sub)} 同步课程`);
-  $('#resList').innerHTML = `
-    <div class="res">
-      <div class="t">视频课 <span class="chip b">免费</span></div>
-      <div class="m">国家中小学智慧教育平台 · ${stageName}${subjectName(sub)}同步课程</div>
-      <div class="btns">
-        <a class="btn primary" href="${PORTAL.course}" target="_blank" rel="noopener">▶ 打开视频课</a>
-        <a class="btn" href="${PORTAL.bili}${kw}" target="_blank" rel="noopener">🎬 名校公开课合集</a>
-        <a class="btn" href="${PORTAL.book}" target="_blank" rel="noopener">📗 电子教材</a>
-      </div>
-    </div>
-    <div class="res">
-      <div class="t">同步练习</div>
-      <div class="m">先在本站做内置题（带 AI 讲解），再去平台做整套同步练</div>
-      <div class="btns">
-        <a class="btn red" href="javascript:void(0)" onclick="startQuiz()">✍️ 开始做题</a>
-        <a class="btn" href="${PORTAL.course}" target="_blank" rel="noopener">📝 平台同步练</a>
-      </div>
-    </div>
-    <div class="res">
-      <div class="t">真题 / 试题</div>
-      <div class="m">历年试题资源入口（公开平台）</div>
-      <div class="btns">
-        <a class="btn" href="${PORTAL.exam}" target="_blank" rel="noopener">📂 试题资源库</a>
-        <a class="btn" href="${PORTAL.bili}${encodeURIComponent(stageName+subjectName(sub)+' 历年真题 讲解')}" target="_blank" rel="noopener">🎥 真题讲解</a>
-      </div>
-    </div>`;
+  $('#resTitle').textContent=`${stageName} · ${subjectName(sub)} · 课程目录`;
+  const list=coursesOf(state.stage,sub);
+  const qn=QUESTION_BANK.filter(q=>q.s===state.stage&&q.sub===sub).length;
+  $('#resList').innerHTML=list.map(it=>`
+    <div class="course">
+      <div class="ci">${it.kind==='exam'?'📄':'▶️'}</div>
+      <div class="cn"><b>${it.t}</b><span>${it.note||''}</span></div>
+      <a class="go" href="${it.u}" target="_blank" rel="noopener">${it.kind==='exam'?'看真题':'打开'}</a>
+    </div>`).join('')
+    + `<div class="course" style="background:#f7faff">
+        <div class="ci">✍️</div>
+        <div class="cn"><b>同步练习 · ${stageName}${subjectName(sub)}</b><span>${qn?qn+' 道内置题，答完即出 AI 老师解析':'该学科题目正在补充，可先看课程'}</span></div>
+        <a class="go gray" href="javascript:void(0)" onclick="startQuiz()">做题</a>
+      </div>`;
   $('#resBox').classList.remove('hide');
   $('#resBox').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function startQuiz(){
   if(!state.subject){go('learn');return}
-  const list = QUESTION_BANK.filter(q=>q.s===state.stage&&q.sub===state.subject);
+  const list=QUESTION_BANK.filter(q=>q.s===state.stage&&q.sub===state.subject);
   const stageName={primary:'小学',junior:'初中',senior:'高中'}[state.stage];
-  $('#quizTitle').textContent = `${stageName} · ${subjectName(state.subject)} · 练习（${list.length} 题）`;
-  $('#quizList').innerHTML = list.length? list.map((q,i)=>`
+  $('#quizTitle').textContent=`${stageName} · ${subjectName(state.subject)} · 练习（${list.length} 题）`;
+  $('#quizList').innerHTML=list.length?list.map((q,i)=>`
     <div class="q" data-i="${i}">
       <div class="stem">${i+1}. ${q.q}</div>
       ${q.o.map((o,j)=>`<div class="opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span>${o}</span></div>`).join('')}
       <div class="ai"></div>
-    </div>`).join('') : `<div class="empty">该学科暂时没有内置题，可先去平台做整套同步练习</div>`;
+    </div>`).join(''):`<div class="empty">该学科暂时没有内置题，可先看课程视频</div>`;
   $$('.q').forEach((box,i)=>{
-    const q = list[i];
+    const q=list[i];
     box.querySelectorAll('.opt').forEach(op=>{
       op.onclick=()=>{
-        if(box.dataset.done) return;
+        if(box.dataset.done)return;
         box.dataset.done='1';
         const j=+op.dataset.j;
         box.querySelectorAll('.opt').forEach((o,k)=>{
-          if(k===q.a) o.classList.add('right');
-          else if(k===j) o.classList.add('wrong');
+          if(k===q.a)o.classList.add('right');
+          else if(k===j)o.classList.add('wrong');
         });
-        const ok = j===q.a;
-        state.done++; if(ok) state.right++;
-        if(!ok) state.wrong.push({s:q.s,sub:q.sub,q:q.q,a:q.a,o:q.o,e:q.e});
+        const ok=j===q.a;
+        state.done++;if(ok)state.right++;
+        if(!ok)state.wrong.push({s:q.s,sub:q.sub,q:q.q,a:q.a,o:q.o,e:q.e});
         save();updateStats();
-        const ai = box.querySelector('.ai');
+        const ai=box.querySelector('.ai');
         ai.style.display='block';
-        ai.innerHTML = (ok?'✅ <b>答对了</b>\n':'❌ <b>正确答案：'+'ABCD'[q.a]+'．'+q.o[q.a]+'</b>\n')
-          + '👩‍🏫 <b>AI 老师讲解：</b>\n' + q.e;
+        ai.innerHTML=(ok?'✅ <b>答对了</b>\n':'❌ <b>正确答案：'+'ABCD'[q.a]+'．'+q.o[q.a]+'</b>\n')
+          +'👩‍🏫 <b>AI 老师讲解：</b>\n'+q.e;
       };
     });
   });
@@ -304,9 +399,9 @@ function startQuiz(){
 }
 
 function renderWrong(){
-  const w = state.wrong||[];
-  $('#wrongEmpty').style.display = w.length? 'none':'block';
-  $('#wrongList').innerHTML = w.slice().reverse().map((q,i)=>`
+  const w=state.wrong||[];
+  $('#wrongEmpty').style.display=w.length?'none':'block';
+  $('#wrongList').innerHTML=w.slice().reverse().map(q=>`
     <div class="res">
       <div class="t">${subjectName(q.sub)}｜${q.q}</div>
       <div class="m">正确答案：${'ABCD'[q.a]}．${q.o[q.a]}</div>
@@ -315,26 +410,27 @@ function renderWrong(){
 }
 
 function updateStats(){
-  $('#qnum').textContent = state.done||0;
-  $('#acc').textContent = state.done? Math.round(state.right/state.done*100)+'%' : '—';
+  $('#qnum').textContent=state.done||0;
+  $('#acc').textContent=state.done?Math.round(state.right/state.done*100)+'%':'—';
+  $('#cnum').textContent=totalCourses();
 }
 
 function go(page){
   ['learn','quiz','wrong'].forEach(p=>$('#page-'+p).classList.toggle('hide',p!==page));
   $$('.nav div').forEach(d=>d.classList.toggle('on',d.dataset.go===page));
   window.scrollTo({top:0,behavior:'smooth'});
-  if(page==='wrong') renderWrong();
+  if(page==='wrong')renderWrong();
 }
 
 $$('.nav div').forEach(d=>d.onclick=()=>{
-  if(d.dataset.go==='quiz' && state.subject) startQuiz();
-  else if(d.dataset.go==='quiz') go('learn');
+  if(d.dataset.go==='quiz'&&state.subject)startQuiz();
+  else if(d.dataset.go==='quiz')go('learn');
   else go(d.dataset.go);
 });
 $$('#stageSeg button').forEach(b=>b.onclick=()=>{
   $$('#stageSeg button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
-  state.stage=b.dataset.stage; state.subject=null; save();
+  state.stage=b.dataset.stage;state.subject=null;save();
   $('#resBox').classList.add('hide');
   renderSubjects();
 });
@@ -342,7 +438,6 @@ $('#backToLearn').onclick=()=>go('learn');
 $('#resetQuiz').onclick=()=>startQuiz();
 
 renderSubjects();updateStats();
-if(!state.done){ $('#qnum').textContent = QUESTION_BANK.length; }
 </script>
 </body>
 </html>
