@@ -32,7 +32,7 @@ reg('junior','chemistry',function(){var L=[];
  L.push(mk(m[0]+" 的相对分子质量是：",String(m[1]),[String(m[1]+2),String(m[1]-2),String(m[1]*2)],"各元素相对原子质量相加得 "+m[1]+"。"));});
 return L});
 reg('junior','chemistry',function(){var L=[];
-[["氧","O"],["氢","H"],["碳","C"],["铁","Fe"],["铜","Cu"],["钨","Ca"],["钠","Na"],["铝","Al"],["硫","S"],["氮","N"],["镁","Mg"],["锌","Zn"]].forEach(function(e,i,arr){
+[["氧","O"],["氢","H"],["碳","C"],["铁","Fe"],["铜","Cu"],["钙","Ca"],["钠","Na"],["铝","Al"],["硫","S"],["氮","N"],["镁","Mg"],["锌","Zn"]].forEach(function(e,i,arr){
  var w=[];arr.forEach(function(x,j){if(j!==i&&w.length<3)w.push(x[1])});
  L.push(mk("元素“"+e[0]+"”的符号是：",e[1],w,"“"+e[0]+"”写作 "+e[1]+"，首字母大写。"));});
 return L});
