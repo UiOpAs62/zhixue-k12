@@ -1,88 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14457a">
-<title>智学 K12 · 小学 · 初中 · 高中</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f7fc;color:#1b2333;line-height:1.6;padding-bottom:76px}
-.w{max-width:860px;margin:0 auto;padding:0 14px}
-header{background:linear-gradient(135deg,#14457a,#1f5f9e 60%,#2a7bb8);color:#fff;padding:20px 0 16px;border-radius:0 0 22px 22px}
-h1{margin:0;font-size:20px}
-.sb{opacity:.85;font-size:13px;margin-top:4px}
-.st{display:flex;gap:8px;margin-top:12px}
-.st div{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:7px 4px;text-align:center;font-size:11px}
-.st b{display:block;font-size:17px}
-.sg{display:flex;gap:8px;margin:14px 0 4px}
-.sg button{flex:1;border:1px solid #e6ecf5;background:#fff;color:#1b2333;padding:8px;border-radius:999px;font-size:14px;font-family:inherit;transition:.26s}
-.sg button.on{background:#14457a;border-color:#14457a;color:#fff}
-h2{font-size:15px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
-h2:before{content:"";width:4px;height:15px;background:#a8201d;border-radius:2px}
-.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.sc{background:#fff;border:1px solid #e6ecf5;border-radius:14px;padding:11px}
-.sc:active{transform:translateY(-2px)}
-.sc .n{font-weight:600;font-size:14px;margin-top:3px}
-.sc .c{font-size:12px;color:#6b7890}
-.cs{background:#fff;border:1px solid #e6ecf5;border-radius:13px;padding:10px 12px;display:flex;gap:10px;align-items:center;margin-bottom:9px}
-.cs .cn{flex:1;min-width:0}
-.cs b{display:block;font-size:14px}
-.cs span{font-size:12px;color:#6b7890}
-.go{background:#14457a;color:#fff;border-radius:9px;padding:6px 12px;font-size:13px;text-decoration:none;flex:0 0 auto}
-.go.g{background:#eef3fb;color:#14457a}.go.r{background:#a8201d}
-.q{background:#fff;border:1px solid #e6ecf5;border-radius:16px;padding:13px;margin-bottom:11px}
-.q .s{font-size:15px;font-weight:600;margin-bottom:9px}
-.op{border:1px solid #e6ecf5;border-radius:11px;padding:9px 11px;margin-bottom:7px;font-size:14px;display:flex;gap:8px}
-.op .k{color:#6b7890;font-weight:600}
-.op.ok{border-color:#0f9d6e;background:#eefaf4}
-.op.no{border-color:#a8201d;background:#fdf0ef}
-.ai{display:none;margin-top:9px;background:#f5f9ff;border:1px dashed #b9cdea;border-radius:12px;padding:9px 11px;font-size:13px;white-space:pre-wrap}
-.ai b{color:#14457a}
-.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid #e6ecf5;display:flex;padding:7px 0 max(7px,env(safe-area-inset-bottom))}
-.nav div{flex:1;text-align:center;font-size:11px;color:#6b7890}
-.nav div.on{color:#14457a;font-weight:600}
-.nav i{display:block;font-size:17px;font-style:normal}
-.hd{display:none}
-.tip{font-size:12px;color:#6b7890}
-.bar{display:flex;gap:8px;margin:8px 0}
-.bar b{border:1px solid #e6ecf5;background:#fff;color:#14457a;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:400}
-.bar b.on{background:#14457a;color:#fff}
-footer{text-align:center;font-size:11px;color:#98a3b8;padding:18px 0 8px}
-</style>
-</head>
-<body>
-<header><div class="w">
-<h1>智学 K12 · 全学段学习中心</h1>
-<div class="sb">小学 · 初中 · 高中　视频课 / 千题练习 / 10 年真题 / AI 讲解</div>
-<div class="st"><div><b id="c1">0</b>门课程</div><div><b id="c2">0</b>道练习</div><div><b id="c3">0</b>套真题</div><div><b id="c4">—</b>正确率</div></div>
-</div></header>
-<div class="w">
-<section id="p1">
-  <div class="sg" id="sg"><button data-s="primary" class="on">小学</button><button data-s="junior">初中</button><button data-s="senior">高中</button></div>
-  <h2>选择学科</h2><div class="gd" id="subs"></div>
-  <div id="res" class="hd"><h2 id="rt">课程目录</h2><div id="rl"></div></div>
-  <p class="tip">点课程直接打开视频或试卷；每科最后一行是「同步练习」，点开即做。</p>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="format-detection" content="telephone=no"/>
+<meta name="theme-color" content="#14457a"/>
+<title>智学 K12 · 小学到高中（讲义 · 3万题 · 1000套试卷）</title>
+<link rel="stylesheet" href="style.css"/>
+</head><body>
+<header><h1>智学 K12 · 小学 — 初中 — 高中</h1>
+<p>站内讲义 · 3 万道带解析练习 · 1000 套站内试卷</p>
+<div class="stats"><div><b id="nCourse">—</b>站内讲义</div><div><b id="nQ">—</b>题库总量</div><div><b id="nPaper">—</b>试卷套数</div><div><b id="acc">—</b>正确率</div></div></header>
+<main>
+<section id="p-learn">
+<div class="seg" id="stageSeg"><button data-s="primary">小学</button><button data-s="junior">初中</button><button data-s="senior">高中</button></div>
+<div class="grid" id="grid"></div>
 </section>
-<section id="p2" class="hd">
-  <div class="sg"><button id="bk">← 返回目录</button><button id="rs">重新开始</button></div>
-  <h2 id="qt">练习</h2>
-  <div class="bar"><b data-n="10" class="on">10 题</b><b data-n="30">30 题</b><b data-n="0">全部</b></div>
-  <div id="ql"></div>
+<section id="p-course" class="hide">
+<div class="top"><button class="back" id="backCourse">‹ 返回</button><div><h2 id="courseTitle"></h2><span id="courseSub"></span></div></div>
+<div id="courseBody"></div>
 </section>
-<section id="p3" class="hd"><h2>10 年真题 · 试卷</h2><div id="el"></div>
-  <p class="tip">高考真题按年份、科目发布在教育在线「试题中心」；带「网盘」的为可直接打开的 PDF / Word。</p></section>
-<section id="p4" class="hd"><h2>我的错题本</h2><div id="wl"></div></section>
-</div>
-<div class="nav">
-  <div data-go="1" class="on"><i>📚</i>目录</div><div data-go="2"><i>✍️</i>练习</div><div data-go="3"><i>📄</i>真题</div><div data-go="4"><i>🗂️</i>错题</div>
-</div>
-<footer>课程与真题来自公开网盘分享及国家/教育在线公开平台；题目与讲解由内置教研引擎生成</footer>
-<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/d1.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q1.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q2.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q3.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/q4.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/UiOpAs62/zhixue-k12@main/ui.js"></script>
-</body>
-</html>
+<section id="p-quiz" class="hide"><div class="top"><button class="back" onclick="go('learn')">‹ 返回</button><h2 id="quizTitle"></h2></div><div id="quizBody"></div><button class="btn" id="newQuiz">换一批（再 20 题）</button></section>
+<section id="p-paper" class="hide"><h2>站内试卷</h2><div id="paperBody"></div></section>
+<section id="p-paperView" class="hide"><div class="top"><button class="back" id="backPaper">‹ 返回试卷列表</button><h2 id="paperTitle"></h2></div><div id="paperPaper"></div></section>
+<section id="p-wrong" class="hide"><h2>错题本</h2><div id="wrongBody"></div></section>
+</main>
+<nav id="nav"><div data-go="learn" class="on"><i>📚</i>学习</div><div data-go="quiz"><i>✍️</i>练习</div><div data-go="paper"><i>📄</i>试卷</div><div data-go="wrong"><i>📌</i>错题</div></nav>
+<script src="base.js"></script><script src="les.js"></script><script src="les2.js"></script><script src="les3.js"></script><script src="p1.js"></script><script src="j1.js"></script><script src="m1.js"></script><script src="m2.js"></script><script src="m3.js"></script><script src="m4.js"></script><script src="phy.js"></script><script src="chem.js"></script><script src="eng.js"></script><script src="bio.js"></script><script src="chi.js"></script><script src="misc.js"></script><script src="more.js"></script><script src="more2.js"></script><script src="bio5.js"></script><script src="chi5.js"></script><script src="chi6.js"></script><script src="chi7.js"></script><script src="ui1.js"></script><script src="ui2.js"></script>
+</body></html>
